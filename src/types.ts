@@ -35,3 +35,18 @@ export type Movie = {
   cast: CastMember[]; // 출연진 목록
   reviews: Review[]; // 리뷰 목록
 };
+
+// ── 2차 미션 추가 ──
+
+// 불러오기 상태: 로딩 중 / 성공 / 실패
+export type LoadStatus = "loading" | "success" | "error";
+
+// 지금 보이는 화면: 목록 / 상세
+export type ViewMode = "list" | "detail";
+
+// 리뷰 작성 폼 입력값 (id·date는 코드가 만들어서 제외)
+export type ReviewInput = {
+  author: string; // 닉네임
+  rating: number; // 별점 1~5
+  content: string; // 리뷰 내용
+};

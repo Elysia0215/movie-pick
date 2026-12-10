@@ -1,18 +1,34 @@
-// 상단 헤더 컴포넌트: 로고 + 메뉴
-export default function Header() {
+// 상단 헤더: 로고 + 목록 / 찜(n) 탭
+type Props = {
+  favoriteCount: number; // 찜한 영화 수
+  onlyFavorites: boolean; // 찜 탭 선택 여부
+  onShowAll: () => void; // 목록 탭 클릭
+  onShowFavorites: () => void; // 찜 탭 클릭
+};
+
+export default function Header({ favoriteCount, onlyFavorites, onShowAll, onShowFavorites }: Props) {
   return (
     <header className="sticky top-0 z-10 border-b border-white/10 bg-stone-950/80 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-        {/* 로고 */}
-        <h1 className="text-xl font-black tracking-widest text-amber-400">
+        {/* 로고: 누르면 목록으로 */}
+        <button onClick={onShowAll} className="cursor-pointer text-xl font-black tracking-widest text-amber-400">
           MOVIE <span className="text-white">PICK</span>
-        </h1>
-        {/* 메뉴: 모바일에선 숨기고(hidden) sm(640px~)부터 보이기 */}
-        <nav className="hidden gap-6 text-sm text-stone-400 sm:flex">
-          <a href="#info" className="hover:text-white">영화 정보</a>
-          <a href="#cast" className="hover:text-white">출연진</a>
-          <a href="#reviews" className="hover:text-white">리뷰</a>
-          <a href="#recommend" className="hover:text-white">추천</a>
+        </button>
+
+        {/* 탭: 선택된 탭은 노란 배경 (삼항 연산자) */}
+        <nav className="flex gap-2 text-sm">
+          <button
+            onClick={onShowAll}
+            className={`cursor-pointer rounded-full px-4 py-1.5 font-semibold ${!onlyFavorites ? "bg-amber-400 text-stone-900" : "text-stone-400 hover:text-white"}`}
+          >
+            목록
+          </button>
+          <button
+            onClick={onShowFavorites}
+            className={`cursor-pointer rounded-full px-4 py-1.5 font-semibold ${onlyFavorites ? "bg-amber-400 text-stone-900" : "text-stone-400 hover:text-white"}`}
+          >
+            찜 ({favoriteCount})
+          </button>
         </nav>
       </div>
     </header>
